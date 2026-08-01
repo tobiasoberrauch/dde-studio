@@ -1,7 +1,7 @@
-node_modules/
-dist/
+# Monorepo-Root — paket-lokale Artefakte
+**/node_modules/
+**/dist/
+**/.vite/
+**/*.tsbuildinfo
 *.local
 .DS_Store
-.vite/
-
-*.tsbuildinfo
