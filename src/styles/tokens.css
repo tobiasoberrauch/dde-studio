@@ -1,0 +1,83 @@
+:root {
+  /* Typografie */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+
+  /* Neutrale (leicht kühl) — Light */
+  --surface: oklch(98.5% 0.003 265);
+  --surface-2: oklch(96% 0.005 265);
+  --surface-3: oklch(93% 0.007 265);
+  --border: oklch(88% 0.008 265);
+  --border-strong: oklch(80% 0.01 265);
+  --text: oklch(24% 0.02 265);
+  --text-muted: oklch(50% 0.015 265);
+  --text-faint: oklch(62% 0.012 265);
+
+  --accent: oklch(55% 0.19 265);
+  --accent-soft: oklch(55% 0.19 265 / 0.12);
+  --danger: oklch(58% 0.2 25);
+  --warn: oklch(70% 0.15 75);
+  --ok: oklch(62% 0.16 150);
+
+  --radius: 10px;
+  --radius-sm: 7px;
+  --shadow: 0 1px 2px oklch(24% 0.02 265 / 0.06), 0 8px 24px oklch(24% 0.02 265 / 0.06);
+  --shadow-soft: 0 1px 2px oklch(24% 0.02 265 / 0.05);
+
+  --space: clamp(1rem, 0.7rem + 1.2vw, 1.6rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: oklch(19% 0.015 265);
+    --surface-2: oklch(23% 0.017 265);
+    --surface-3: oklch(27% 0.02 265);
+    --border: oklch(32% 0.02 265);
+    --border-strong: oklch(42% 0.025 265);
+    --text: oklch(93% 0.01 265);
+    --text-muted: oklch(72% 0.015 265);
+    --text-faint: oklch(58% 0.015 265);
+    --accent: oklch(72% 0.16 265);
+    --accent-soft: oklch(72% 0.16 265 / 0.16);
+    --shadow: 0 1px 2px oklch(0% 0 0 / 0.3), 0 12px 32px oklch(0% 0 0 / 0.35);
+    --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface: oklch(19% 0.015 265);
+  --surface-2: oklch(23% 0.017 265);
+  --surface-3: oklch(27% 0.02 265);
+  --border: oklch(32% 0.02 265);
+  --border-strong: oklch(42% 0.025 265);
+  --text: oklch(93% 0.01 265);
+  --text-muted: oklch(72% 0.015 265);
+  --text-faint: oklch(58% 0.015 265);
+  --accent: oklch(72% 0.16 265);
+  --accent-soft: oklch(72% 0.16 265 / 0.16);
+  --shadow: 0 1px 2px oklch(0% 0 0 / 0.3), 0 12px 32px oklch(0% 0 0 / 0.35);
+  --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.25);
+}
+
+:root[data-theme="light"] {
+  --surface: oklch(98.5% 0.003 265);
+  --surface-2: oklch(96% 0.005 265);
+  --surface-3: oklch(93% 0.007 265);
+  --border: oklch(88% 0.008 265);
+  --border-strong: oklch(80% 0.01 265);
+  --text: oklch(24% 0.02 265);
+  --text-muted: oklch(50% 0.015 265);
+  --text-faint: oklch(62% 0.012 265);
+  --accent: oklch(55% 0.19 265);
+  --accent-soft: oklch(55% 0.19 265 / 0.12);
+  --shadow: 0 1px 2px oklch(24% 0.02 265 / 0.06), 0 8px 24px oklch(24% 0.02 265 / 0.06);
+  --shadow-soft: 0 1px 2px oklch(24% 0.02 265 / 0.05);
+}

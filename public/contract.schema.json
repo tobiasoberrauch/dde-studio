@@ -1,0 +1,221 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://domaindriven/capability-contract.schema.json",
+  "title": "CapabilityContract",
+  "description": "Domain-Driven Functions — vollständiger, kanalunabhängiger Fähigkeits-Vertrag.",
+  "type": "object",
+  "required": [
+    "id",
+    "description",
+    "category",
+    "returns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stabile Funktions-ID, z. B. 'report.publish' (Pflicht)."
+    },
+    "description": {
+      "type": "string",
+      "description": "Was die Fähigkeit fachlich tut (Pflicht)."
+    },
+    "category": {
+      "type": "string",
+      "description": "Fachliche Kategorie/Gruppe, z. B. PUBLICATION (Pflicht)."
+    },
+    "returns": {
+      "type": "string",
+      "description": "Was zurückkommt — Kurzbeschreibung des Ergebnisses (Pflicht)."
+    },
+    "params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "int",
+              "number",
+              "bool",
+              "file",
+              "enum"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "default": {},
+          "enum": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "description": "Eingabeparameter (Liste). Je Param: name, type, required, description, default, enum."
+    },
+    "title": {
+      "type": "string",
+      "description": "Sprechende Bezeichnung (leer → description)."
+    },
+    "owner": {
+      "type": "string",
+      "description": "Fachliche Verantwortung (Rolle/Bereich)."
+    },
+    "bounded_context": {
+      "type": "string",
+      "description": "DDD-Kontext, in dem die Fähigkeit lebt."
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Vorbedingungen, die vor dem Aufruf gelten müssen."
+    },
+    "postconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Zugesicherte Nachbedingungen nach erfolgreichem Aufruf."
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Regeln, die NIE verletzt werden — DDG leitet daraus Kontrollen ab."
+    },
+    "side_effects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Beobachtbare Seiteneffekte (geschriebene Dateien, Zustandsänderungen)."
+    },
+    "emits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Domain Events (PascalCase, Vergangenheit) — DDG-Audit-Spur."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Definierte Fehlersituationen (code: Bedeutung)."
+    },
+    "status_transitions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Erlaubte Zustandsübergänge, z. B. 'in_review -> approved'."
+    },
+    "knowledge_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Genutzte, versionierte Wissensquellen/Regeln (DDI)."
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "",
+        "deterministic",
+        "expert",
+        "ai_assisted",
+        "ai_forbidden"
+      ],
+      "description": "Entscheidungsklassifikation (DDI). Erlaubt: deterministic, expert, ai_assisted, ai_forbidden."
+    },
+    "human_in_the_loop": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Punkte, an denen eine menschliche Entscheidung zwingend ist."
+    },
+    "permission": {
+      "type": "string",
+      "description": "Erforderliche Berechtigung/Scope (Default 'public')."
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Rollen, die diese Fähigkeit aufrufen dürfen (DDG)."
+    },
+    "data_access": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Datenzugriffe, z. B. 'data/gold (read)', 'data/gold/published (write)'."
+    },
+    "privacy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Datenschutz-/Sensitivitätsklassen, z. B. financial, market_sensitive."
+    },
+    "audit": {
+      "type": "boolean",
+      "description": "true, wenn Aufrufe auditpflichtig sind (Nachweis erzeugen)."
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Zugelassene Kanäle (leer = alle), z. B. rest, worker. Bewusst NICHT cli für heikle Aktionen."
+    },
+    "version": {
+      "type": "string",
+      "description": "Contract-Version (SemVer, Default 1.0.0)."
+    },
+    "timeout": {
+      "type": "integer",
+      "description": "Zeitlimit in Sekunden (Default 120)."
+    },
+    "retries": {
+      "type": "integer",
+      "description": "Automatische Wiederholungen bei Fehler (Default 0)."
+    },
+    "idempotent": {
+      "type": "boolean",
+      "description": "true, wenn mehrfacher Aufruf denselben Effekt hat."
+    },
+    "sync": {
+      "type": "boolean",
+      "description": "true = synchron; false = langlaufend/asynchron."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Freie Schlagworte."
+    }
+  }
+}
