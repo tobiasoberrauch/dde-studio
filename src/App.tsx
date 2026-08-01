@@ -50,7 +50,10 @@ export default function App() {
   const [parseError, setParseError] = useState<string | null>(null);
   const [registryOpen, setRegistryOpen] = useState(false);
   const [workerUrl, setWorkerUrl] = useState(
-    () => localStorage.getItem("dde-worker") || "http://localhost:7040",
+    () =>
+      localStorage.getItem("dde-worker") ||
+      (import.meta.env.VITE_WORKER_URL as string | undefined) ||
+      "http://localhost:7040",
   );
   const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
