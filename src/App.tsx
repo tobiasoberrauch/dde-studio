@@ -3,6 +3,9 @@ import { ContractValue, PILLARS, defaultContract } from "./model/fields";
 import { fromText, validate } from "./lib/contract";
 import { PillarSection } from "./components/PillarSection";
 import { YamlPreview } from "./components/YamlPreview";
+import { RegistryPanel } from "./components/RegistryPanel";
+import { AiBar } from "./components/AiBar";
+import { RegistryMeta, draftContract } from "./lib/registry";
 
 function starterContract(): ContractValue {
   const c = defaultContract();
@@ -45,6 +48,12 @@ export default function App() {
   const [value, setValue] = useState<ContractValue>(starterContract);
   const [unknownKeys, setUnknownKeys] = useState<string[]>([]);
   const [parseError, setParseError] = useState<string | null>(null);
+  const [registryOpen, setRegistryOpen] = useState(false);
+  const [workerUrl, setWorkerUrl] = useState(
+    () => localStorage.getItem("dde-worker") || "http://localhost:7040",
+  );
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>(
     () => (localStorage.getItem("dde-theme") as Theme) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
   );
@@ -77,6 +86,28 @@ export default function App() {
     setParseError(null);
   };
 
+  const loadFromRegistry = (meta: RegistryMeta) => {
+    load(JSON.stringify(meta));
+    setRegistryOpen(false);
+  };
+  const setWorker = (url: string) => {
+    setWorkerUrl(url);
+    localStorage.setItem("dde-worker", url);
+  };
+
+  const draft = async (prompt: string) => {
+    setAiBusy(true);
+    setAiError(null);
+    try {
+      const meta = await draftContract(workerUrl, prompt, value.bounded_context as string);
+      load(JSON.stringify(meta));
+    } catch (err) {
+      setAiError(err instanceof Error ? err.message : "Entwurf fehlgeschlagen");
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
   const validation = useMemo(() => {
     const base = validate(value, unknownKeys);
     return parseError ? { errors: [parseError, ...base.errors], warnings: base.warnings } : base;
@@ -91,6 +122,7 @@ export default function App() {
           <span className="brand-sub">· Capability Contract Editor</span>
         </div>
         <div className="topbar-spacer" />
+        <button className="btn" onClick={() => setRegistryOpen(true)} title="Registry eines laufenden Workers durchsuchen">⌕ Registry</button>
         <button className="btn" onClick={() => setValue(starterContract())}>Beispiel</button>
         <button className="btn" onClick={reset}>Neu</button>
         <button className="btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} title="Theme wechseln">
@@ -107,6 +139,7 @@ export default function App() {
               (JSON/YAML) für Domain-Driven Functions. Bestehenden Vertrag laden, bearbeiten, exportieren.
             </p>
           </div>
+          <AiBar busy={aiBusy} error={aiError} onDraft={draft} />
           {PILLARS.map((p) => (
             <PillarSection
               key={p.id}
@@ -121,6 +154,14 @@ export default function App() {
 
         <YamlPreview value={value} validation={validation} onLoad={load} />
       </div>
+
+      <RegistryPanel
+        open={registryOpen}
+        workerUrl={workerUrl}
+        onWorkerUrl={setWorker}
+        onClose={() => setRegistryOpen(false)}
+        onSelect={loadFromRegistry}
+      />
     </div>
   );
 }
