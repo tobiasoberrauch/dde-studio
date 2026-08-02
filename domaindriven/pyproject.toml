@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "domaindriven"
-version = "0.1.0"
+version = "0.1.1"
 description = "Function-First framework for Domain-Driven Functions — self-describing CapabilityContracts, one definition reachable from every channel, optional durable execution via Temporal."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -23,6 +23,7 @@ Typische Nutzung in einer App:
 from __future__ import annotations
 
 from domaindriven.core import (
+    ALIASES,
     DECISION_KINDS,
     REGISTRY,
     CapabilityContract,
@@ -65,7 +66,7 @@ from domaindriven.worker import (
 
 __all__ = [
     # Function Registry / Capability Contracts
-    "REGISTRY", "CapabilityContract", "FunctionSpec", "Param", "register", "invoke",
+    "REGISTRY", "ALIASES", "CapabilityContract", "FunctionSpec", "Param", "register", "invoke",
     "list_functions", "to_tool_schemas", "load_package", "DECISION_KINDS",
     # Worker
     "Job", "Worker", "ThreadWorker", "get_worker", "set_worker", "set_stream_resolver",

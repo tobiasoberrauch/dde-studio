@@ -36,12 +36,13 @@ class ProcessSpec:
     permission: str = "public"
     version: str = "1.0.0"
     tags: tuple[str, ...] = ()
+    aliases: tuple[str, ...] = ()          # veraltete Prozess-IDs (Deprecation ohne Bruch)
 
     def to_meta(self) -> dict:
         return {
             "id": self.id, "title": self.title, "description": self.description,
             "category": self.category, "entry": self.entry, "permission": self.permission,
-            "version": self.version, "tags": list(self.tags),
+            "version": self.version, "tags": list(self.tags), "aliases": list(self.aliases),
             "steps": [
                 {"ref": s.ref, "title": s.title, "kind": s.kind, "description": s.description}
                 for s in self.steps
@@ -49,10 +50,18 @@ class ProcessSpec:
         }
 
 
+# Veraltete Prozess-IDs → kanonische ID (nicht im PROCESS_REGISTRY → nicht gelistet/gelintet).
+PROCESS_ALIASES: dict[str, str] = {}
+
+
 def register_process(spec: ProcessSpec) -> ProcessSpec:
     if spec.id in PROCESS_REGISTRY:
         raise ValueError(f"Prozess {spec.id} doppelt registriert")
     PROCESS_REGISTRY[spec.id] = spec
+    for old in spec.aliases:
+        if old in PROCESS_REGISTRY or old in PROCESS_ALIASES:
+            raise ValueError(f"Prozess-Alias {old} kollidiert")
+        PROCESS_ALIASES[old] = spec.id
     return spec
 
 
@@ -61,5 +70,5 @@ def list_processes() -> list[dict]:
 
 
 def get_process(pid: str) -> dict | None:
-    p = PROCESS_REGISTRY.get(pid)
+    p = PROCESS_REGISTRY.get(pid) or PROCESS_REGISTRY.get(PROCESS_ALIASES.get(pid, ""))
     return p.to_meta() if p else None

@@ -1,5 +1,10 @@
 # domaindriven
 
+[![PyPI](https://img.shields.io/pypi/v/domaindriven.svg)](https://pypi.org/project/domaindriven/)
+[![Python](https://img.shields.io/pypi/pyversions/domaindriven.svg)](https://pypi.org/project/domaindriven/)
+[![License: MIT](https://img.shields.io/pypi/l/domaindriven.svg)](https://github.com/tobiasoberrauch/dde/blob/main/domaindriven/LICENSE)
+[![CI](https://github.com/tobiasoberrauch/dde/actions/workflows/publish-domaindriven.yml/badge.svg)](https://github.com/tobiasoberrauch/dde/actions/workflows/publish-domaindriven.yml)
+
 **Function-First framework for Domain-Driven Functions** — the DDF pillar of Domain-Driven Enterprise.
 
 A function is the smallest self-describing unit of capability. You declare it once as a

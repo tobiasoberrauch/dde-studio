@@ -41,6 +41,7 @@ FIELD_DOCS: dict[str, str] = {
     "idempotent": "true, wenn mehrfacher Aufruf denselben Effekt hat.",
     "sync": "true = synchron; false = langlaufend/asynchron.",
     "tags": "Freie Schlagworte.",
+    "aliases": "Veraltete IDs, die weiter auf diese Funktion routen (Umbenennung ohne Vertragsbruch).",
     "params": "Eingabeparameter (Liste). Je Param: name, type, required, description, default, enum.",
 }
 

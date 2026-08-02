@@ -82,6 +82,7 @@ class CapabilityContract:
     idempotent: bool = True
     sync: bool = True
     tags: tuple[str, ...] = ()
+    aliases: tuple[str, ...] = ()          # veraltete IDs, die weiter hierher routen (Deprecation ohne Bruch)
 
     def __post_init__(self) -> None:
         if self.decision not in DECISION_KINDS:
@@ -105,7 +106,7 @@ class CapabilityContract:
             "human_in_the_loop": list(self.human_in_the_loop),
             "roles": list(self.roles), "data_access": list(self.data_access),
             "privacy": list(self.privacy), "audit": self.audit,
-            "channels": list(self.channels), "sync": self.sync,
+            "channels": list(self.channels), "sync": self.sync, "aliases": list(self.aliases),
             "params": [
                 {"name": p.name, "type": p.type, "required": p.required,
                  "description": p.description, "default": p.default,
@@ -143,12 +144,19 @@ FunctionSpec = CapabilityContract
 
 
 REGISTRY: dict[str, CapabilityContract] = {}
+# Veraltete IDs → kanonische ID. Aliase stehen NICHT im REGISTRY (werden nicht gelistet/gelintet),
+# invoke() löst sie aber weiter auf — Umbenennung ohne Vertragsbruch (Deprecation).
+ALIASES: dict[str, str] = {}
 
 
 def register(spec: CapabilityContract) -> CapabilityContract:
     if spec.id in REGISTRY:
         raise ValueError(f"Funktion {spec.id} doppelt registriert")
     REGISTRY[spec.id] = spec
+    for old in spec.aliases:
+        if old in REGISTRY or old in ALIASES:
+            raise ValueError(f"Alias {old} kollidiert mit bestehender ID/Alias")
+        ALIASES[old] = spec.id
     return spec
 
 
@@ -169,6 +177,10 @@ def invoke(fid: str, args: dict | None = None, ctx: dict | None = None,
     austauschbar (inline/threads/queue), on_event ist der worker-agnostische Streaming-Kanal.
     """
     spec = REGISTRY.get(fid)
+    alias_of = ""
+    if not spec and fid in ALIASES:            # veraltete ID → kanonische auflösen
+        alias_of, fid = fid, ALIASES[fid]
+        spec = REGISTRY.get(fid)
     if not spec:
         return {"ok": False, "code": "not_found", "error": f"Unbekannte Funktion: {fid}"}
     ctx = ctx or {"scopes": ["admin"]}
@@ -191,6 +203,8 @@ def invoke(fid: str, args: dict | None = None, ctx: dict | None = None,
     result.setdefault("ok", True)
     result["fx"] = {"id": fid, "version": spec.version, "ms": int((time.time() - t0) * 1000),
                     "worker": worker.name}
+    if alias_of:
+        result["fx"]["deprecated_alias"] = alias_of      # aufgerufen über veraltete ID
     return result
 
 
