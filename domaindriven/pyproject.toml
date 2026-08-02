@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "domaindriven"
+version = "0.1.0"
+description = "Function-First framework for Domain-Driven Functions — self-describing CapabilityContracts, one definition reachable from every channel, optional durable execution via Temporal."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Tobias Oberrauch" }]
+keywords = [
+  "ddd", "domain-driven", "function-first", "capability-contract",
+  "temporal", "durable-execution", "workflow", "registry",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+# Kern hat KEINE Pflicht-Dependencies (nur stdlib).
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]                 # catalog.to_yaml / contract_from_yaml
+temporal = ["temporalio>=1.7"]       # domaindriven.temporal_adapter (durable execution)
+all = ["pyyaml>=6", "temporalio>=1.7"]
+
+[project.urls]
+Homepage = "https://github.com/tobiasoberrauch/dde"
+Repository = "https://github.com/tobiasoberrauch/dde"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/domaindriven"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

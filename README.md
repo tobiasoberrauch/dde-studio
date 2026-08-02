@@ -7,10 +7,19 @@ Funktionen (DDF) → Kanäle (DDC), quer dazu Governance (DDG). Nichts wird erfu
 
 | Pfad | Was |
 |---|---|
+| [`domaindriven/`](domaindriven/) | **Function-First-Framework** (DDF) — Registry, `CapabilityContract`, Worker, Prozesse, Catalog/Schema, Naming-Linter, Temporal-Adapter. Python-Paket (Kern ohne Pflicht-Deps; `[yaml]`/`[temporal]`-Extras). Ziel: PyPI `domaindriven`. |
 | [`studio/`](studio/) | **DDE Studio** — schema-getriebener Editor für CapabilityContracts (Formular statt YAML, Live-YAML/JSON, Registry-Browser, KI-Entwurf). Vite + React + TS. Deploy: GitHub Pages. |
 
-**Geplant:** `domaindriven/` (das Function-First-Framework, ausgezogen aus dem annual-report-Repo,
-Ziel PyPI-Paket `domaindriven`), `docs/` (der DDE-Rahmen als Referenz).
+**Geplant:** `docs/` (der DDE-Rahmen als Referenz).
+
+## Framework lokal
+
+```bash
+cd domaindriven
+python3 -m venv .venv && .venv/bin/pip install -e ".[all]"
+.venv/bin/python -m pytest tests/ -q      # 20 Tests
+.venv/bin/python examples/greeter.py
+```
 
 ## Studio lokal
 
